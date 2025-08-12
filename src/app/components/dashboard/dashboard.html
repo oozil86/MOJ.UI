@@ -1,0 +1,62 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Card: Products to Reorder -->
+    <div class="col-md-4">
+      <div class="card border-warning shadow-sm">
+        <div class="card-header bg-warning text-dark fw-bold">
+          Products to Reorder
+        </div>
+        <ul class="list-group list-group-flush">
+          <li *ngFor="let p of reorderList" class="list-group-item">
+            {{ p.name }} (Stock: {{ p.unitsInStock }})
+          </li>
+          <li
+            *ngIf="reorderList.length === 0"
+            class="list-group-item text-muted"
+          >
+            All products are sufficiently stocked
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card: Products with Minimum Orders -->
+    <div class="col-md-4">
+      <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white fw-bold">
+          Minimum Orders Stop List
+        </div>
+        <ul class="list-group list-group-flush">
+          <li *ngFor="let p of minOrderStopList" class="list-group-item">
+            {{ p.name }} (Orders: {{ p.unitsOnOrder }})
+          </li>
+          <li
+            *ngIf="minOrderStopList.length === 0"
+            class="list-group-item text-muted"
+          >
+            No products require stopping orders
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card: Largest Supplier -->
+    <div class="col-md-4">
+      <div class="card border-info shadow-sm">
+        <div class="card-header bg-info text-white fw-bold">
+          Largest Supplier
+        </div>
+        <div class="card-body">
+          <h5 *ngIf="largestSupplier; else noSupplier">
+            {{ largestSupplier.name }}
+          </h5>
+          <ng-template #noSupplier>
+            <p class="text-muted">No supplier data available</p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

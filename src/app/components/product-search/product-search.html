@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h2>Search Products</h2>
+  <div class="input-group mb-3">
+    <input
+      [(ngModel)]="query"
+      type="text"
+      class="form-control"
+      placeholder="Enter product name..."
+    />
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+
+  <div *ngIf="searched && results.length === 0" class="alert alert-warning">
+    No products found.
+  </div>
+
+  <table *ngIf="results.length" class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Quantity/Unit</th>
+        <th>Unit Price</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of results">
+        <td>{{ p.name }}</td>
+        <td>{{ p.quantityPerUnit }}</td>
+        <td>{{ p.unitPrice | currency }}</td>
+        <td>{{ p.unitsInStock }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

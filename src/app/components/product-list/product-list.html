@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Products</h2>
+  <a routerLink="/products/new" class="btn btn-primary mb-3">Add Product</a>
+
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Quantity/Unit</th>
+        <th>Unit Price</th>
+        <th>Stock</th>
+        <th>On Order</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.name }}</td>
+        <td>{{ p.quantity }}</td>
+        <td>{{ p.unitPrice | currency }}</td>
+        <td>{{ p.unitsInStock }}</td>
+        <td>{{ p.unitsOnOrder }}</td>
+        <td>
+          <a
+            [routerLink]="['/products', p.reference]"
+            class="btn btn-sm btn-warning me-1"
+            >Edit</a
+          >
+          <button
+            class="btn btn-sm btn-danger"
+            (click)="deleteProduct(p.reference!)"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row mt-5">
+    <div class="col-md-6">
+      <h4>Products to Reorder</h4>
+      <ul class="list-group">
+        <li *ngFor="let p of reorderList" class="list-group-item">
+          {{ p.name }} (Stock: {{ p.unitsInStock }})
+        </li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h4>Products with Minimum Orders</h4>
+      <ul class="list-group">
+        <li *ngFor="let p of minOrderStopList" class="list-group-item">
+          {{ p.name }} (Orders: {{ p.unitsOnOrder }})
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
